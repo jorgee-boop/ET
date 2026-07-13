@@ -25,13 +25,19 @@ def main():
         if opcion == 2:
             while True:
                 try:
-
                     p_min = int(input("Ingrese precio mínimo: "))
                     p_max = int(input("Ingrese precio máximo: "))
                 except ValueError as e:
                     print("Debe ingresar valores enteros")
                 else:
                     if p_min >= 0 and p_min <= p_max:
+                        break
+                    else:
+                        print("debe ser mayor que 0 y menor o igual que el precio maximo.")
+            busqueda_precio(prendas, bodega, p_min, p_max)
+        else:
+            print("Programa finalizado.")
+            break
 
 
 def leer_opcion():
@@ -58,8 +64,18 @@ def menu():
 def Unidades_por_categoría(categoria, prendas, bodega):
     stock = 0
     for codigo in prendas:
-        if prendas[codigo][2].upper() == categoria.upper():
-            stock = stock + bodega[codigo][2]
+        if prendas[codigo][1].upper() == categoria.upper():
+            stock = stock + bodega[codigo][1]
         print(f"El total de unidades disponibles es: {stock}")
 
+def busqueda_precio(prendas, bodega, p_min, p_max):
+    precio_prendas = []
+    for codigo in bodega:
+        if (bodega[codigo][0] >= p_min and bodega[codigo][0] <= p_max) and  bodega[codigo][1] > 0:
+            precio_prendas.append(prendas[codigo][0]+ "-"+codigo)
+        if len(precio_prendas) > 0:
+            precio_prendas.sort()
+            print(precio_prendas)
+        else:
+            print("No hay prendas en ese rango de precios")
 main()
