@@ -109,5 +109,10 @@ def actualizar_precio(bodega, codigo, precio_nuevo):
         bodega[codigo][0] = precio_nuevo
     else:
         return False, bodega
-
+def actualizar_precio(bodega, codigo, nuevo_precio):
+    if buscar_codigo(bodega, codigo):
+        bodega[codigo][0] = nuevo_precio
+        return True, bodega
+    else:
+        return False, bodega
 main()
