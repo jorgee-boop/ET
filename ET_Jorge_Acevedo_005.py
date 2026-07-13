@@ -8,25 +8,35 @@ def main():
         'S006': ['Camisa Formal', 'camisa', 'M', 'blanco', 'algodon', False],
     }
     bodega = {
-    'S001': [7990, 12],
-    'S002': [19990, 0],
-    'S003': [29990, 3],
-    'S004': [24990, 6],
-    'S005': [17990, 8],
-    'S006': [14990, 2],
-}
+        'S001': [7990, 12],
+        'S002': [19990, 0],
+        'S003': [29990, 3],
+        'S004': [24990, 6],
+        'S005': [17990, 8],
+        'S006': [14990, 2],
+    }
+    while True:
+        menu()
+        opcion = leer_opcion()
+        if opcion == 1:
+            categoria = input("Ingrese categoría a consultar:  ")
+            Unidades_por_categoría(prendas, bodega, categoria)
+        
+        if opcion == 2:
+            while True:
+                try:
+
+                    p_min = int(input("Ingrese precio mínimo: "))
+                    p_max = int(input("Ingrese precio máximo: "))
+                except ValueError as e:
+                    print("Debe ingresar valores enteros")
+                else:
+                    if p_min >= 0 and p_min <= p_max:
+
+
 def leer_opcion():
     while True:
         try:
-            print("========== MENÚ PRINCIPAL ==========")
-            print("1. Unidades por categoría")
-            print("2. Búsqueda de prendas por rango de precio")
-            print("3. Actualizar precio de prenda")
-            print("4. Agregar prenda")
-            print("5. Eliminar prenda")
-            print("6. Salir.")
-            print("=====================================")
-
             opcion = int(input("Ingrese una opcion 1-6 : "))
             if opcion >= 1 and opcion <= 6:
                 return opcion
@@ -34,3 +44,22 @@ def leer_opcion():
                 print("Ingresaste una opcion no valida. Ingresa nuevamente.")
         except ValueError as e:
             print("ingresaste un caracter o un numero que no es entero. Vuelve a intentarlo")
+
+def menu():
+        print("========== MENÚ PRINCIPAL ==========")
+        print("1. Unidades por categoría")
+        print("2. Búsqueda de prendas por rango de precio")
+        print("3. Actualizar precio de prenda")
+        print("4. Agregar prenda")
+        print("5. Eliminar prenda")
+        print("6. Salir.")
+        print("=====================================")
+
+def Unidades_por_categoría(categoria, prendas, bodega):
+    stock = 0
+    for codigo in prendas:
+        if prendas[codigo][2].upper() == categoria.upper():
+            stock = stock + bodega[codigo][2]
+        print(f"El total de unidades disponibles es: {stock}")
+
+main()
