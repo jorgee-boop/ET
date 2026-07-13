@@ -20,8 +20,7 @@ def main():
         opcion = leer_opcion()
         if opcion == 1:
             categoria = input("Ingrese categoría a consultar:  ")
-            Unidades_por_categoría(prendas, bodega, categoria)
-        
+            Unidades_por_categoría(prendas, bodega, categoria)        
         if opcion == 2:
             while True:
                 try:
@@ -35,6 +34,27 @@ def main():
                     else:
                         print("debe ser mayor que 0 y menor o igual que el precio maximo.")
             busqueda_precio(prendas, bodega, p_min, p_max)
+        elif opcion == 3:
+            while True:
+
+                codigo = input("Ingrese código de la prenda: ")
+                try:
+                    nuevo_precio = input("Ingrese nuevo precio: ")
+                except ValueError as e:
+                    print("El código no existe")
+                else:
+                    if nuevo_precio <= 0:
+                        print("Debes ingresar un valor mayor a cero")
+                        continue
+                estado_actualizar_precio, bodega = actualizar_precio(bodega, codigo, precio_nuevo)
+                if estado_actualizar_precio:
+                    print("Precio prenda Actualizado")
+                else:
+                    print("El codigo no existe")
+                actualizar_precio = input("¿Desea actualizar otro precio (s/n)?: ")
+                if actualizar_precio.upper() == "N":
+                    break
+        
         else:
             print("Programa finalizado.")
             break
@@ -75,7 +95,19 @@ def busqueda_precio(prendas, bodega, p_min, p_max):
             precio_prendas.append(prendas[codigo][0]+ "-"+codigo)
         if len(precio_prendas) > 0:
             precio_prendas.sort()
-            print(precio_prendas)
+            print(f"Las prendas encontradas son: {precio_prendas}")
         else:
             print("No hay prendas en ese rango de precios")
+
+def buscar_codigo(bodega, codigo):
+    for clave in bodega:
+        if clave.upper() == codigo.upper():
+            return True
+    return False
+def actualizar_precio(bodega, codigo, precio_nuevo):
+    if buscar_codigo(bodega, codigo):
+        bodega[codigo][0] = precio_nuevo
+    else:
+        return False, bodega
+
 main()
